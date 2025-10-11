@@ -1,0 +1,53 @@
+.bg-dark-blue {
+    background-color: var(--dark-blue);
+}
+
+.text-dark-blue {
+    color: var(--dark-blue);
+}
+
+.text-blue {
+    color: var(--blue);
+}
+
+.border-blue {
+    border-color: var(--blue);
+}
+
+.text-light-blue{
+    color: var(--light-blue);
+}
+
+.border-light-blue {
+    border-color: var(--light-blue);
+}
+
+.faq-bubble {
+    position: fixed;
+    right: 80px;
+    top: 25%;
+    background-color: var(--blue);
+    border-radius: 9999px;
+    padding: 1.2rem 1.2rem;
+    color: white;
+    font-weight: 500;
+    text-align: center;
+    cursor: grab;
+    user-select: none;
+    z-index: 50;
+}
+
+.faq-bubble:active {
+    cursor: grabbing;
+}
+
+.faq-bubble::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -14px;
+    transform: translateX(-50%);
+    border-width: 8px;
+    border-style: solid;
+    border-color: var(--blue) transparent transparent transparent;
+}

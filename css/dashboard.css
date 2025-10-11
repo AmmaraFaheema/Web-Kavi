@@ -1,0 +1,199 @@
+    :root {
+      --dark-blue: #113F67;
+      --blue: #34699A;
+      --light-blue: #58A0C8;
+      --accent-blue: #357EFB;
+      --light-gray: #797979;
+    }
+
+    .card-border {
+      border: 2px solid var(--light-blue);
+      border-radius: 18px;
+    }
+
+    .rounded-pill {
+      border-radius: 9999px;
+    }
+
+    .sidebar {
+      background: var(--dark-blue);
+      color: #fff;
+      width: 250px;
+      min-width: 220px;
+    }
+
+    .success-card {
+      border: 2px solid var(--light-blue);
+      border-radius: 16px;
+      padding: 26px;
+      background: white;
+      width: 280px;
+      text-align: center;
+    }
+
+    .backdrop {
+      background: rgba(0, 0, 0, 0.35);
+    }
+
+    .chat-btn {
+      background: #fff;
+      color: var(--dark-blue);
+      border: 2px solid #fff;
+      border-radius: 9999px;
+      padding: 6px 14px;
+    }
+
+    .form-input {
+      border: 2px solid var(--light-blue);
+      border-radius: 9999px;
+      padding: .6rem .9rem;
+      outline: none;
+    }
+
+    .form-textarea {
+      border: 2px solid var(--light-blue);
+      border-radius: 12px;
+      padding: .7rem;
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .nav-pill {
+      background: #fff;
+      color: var(--dark-blue);
+      border-radius: 9999px;
+      padding: .6rem 1.1rem;
+      display: inline-block;
+    }
+
+    /* sidebar responsive */
+    @media (max-width:1024px) {
+      .sidebar {
+        position: fixed;
+        left: -100%;
+        top: 0;
+        height: 100vh;
+        z-index: 60;
+        transition: all .25s ease;
+      }
+
+      .sidebar.active {
+        left: 0;
+      }
+    }
+
+    /* popup success */
+    .popup-overlay {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, .45);
+      z-index: 80;
+    }
+
+    .popup-overlay.hidden {
+      display: none !important;
+    }
+
+    .popup-card {
+      background: #fff;
+      padding: 1.5rem;
+      border-radius: 12px;
+      text-align: center;
+      border: 2px solid var(--light-blue);
+      max-width: 320px;
+      width: 90%;
+    }
+
+    /* sidebar nav appearance */
+    .sidebar-nav a {
+      color: white;
+      transition: background-color .18s, color .18s;
+      border-radius: 36px;
+      font-weight: 500;
+      display: block;
+    }
+
+    .sidebar-nav a:hover:not(.active-menu) {
+      background-color: var(--blue);
+    }
+
+    .active-menu {
+      background: #fff !important;
+      color: var(--dark-blue) !important;
+      font-weight: 600;
+    }
+
+    .financial-health-chart {
+      display: flex;
+      flex-direction: row;
+      justify-content: flex-start; 
+      align-items: center;
+      width: 100%;
+    }
+
+    #scorePie {
+      margin-left: 200px;
+      transition: margin-left 0.3s ease;
+    }
+
+    /* toggle switch small */
+    .toggle-switch {
+      background: #fff;
+      border: 1px solid var(--light-blue);
+      border-radius: 9999px;
+      padding: 4px;
+      display: inline-flex;
+      position: relative;
+    }
+
+    .toggle-switch .glider {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      height: calc(100% - 8px);
+      width: calc(50% - 4px);
+      background: var(--dark-blue);
+      border-radius: 9999px;
+      transition: transform .28s ease;
+      z-index: 1;
+      opacity: 0.9;
+    }
+
+    .toggle-switch button {
+      background: transparent;
+      border: none;
+      padding: 6px 20px;
+      z-index: 2;
+      cursor: pointer;
+      color: var(--dark-blue);
+      font-weight: 500;
+    }
+
+    /* helpers for smaller devices */
+    @media (max-width:640px) {
+      .chat-btn {
+        padding: 6px 10px;
+        font-size: 13px;
+      }
+
+      .financial-health-chart {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      #scorePie {
+        margin-left: 0;
+      }
+    }

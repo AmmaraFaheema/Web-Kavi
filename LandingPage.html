@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAVI Landing Page</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/LandingPage.css">
+    <link rel="shortcut icon" href="images/logo.png" type="image/x-icon">
+</head>
+
+<body class="bg-white text-dark-blue mt-4">
+    <nav class="flex flex-wrap items-center justify-between px-20 md:px-10 py-5">
+        <div class="flex items-center gap-2">
+            <h1 class="text-4xl font-bold">KAVI</h1>
+        </div>
+
+        <div class="relative border border-blue rounded-full flex overflow-hidden mt-4 md:mt-0">
+            <div id="navIndicator"
+                class="absolute top-0 left-0 h-full bg-dark-blue rounded-full transition-all duration-300"></div>
+            <ul class="flex relative z-10 text-lg">
+                <li><a href="#" class="px-4 md:px-6 py-2 block font-medium text-light-blue hover:text-white" data-index="0">Home</a></li>
+                <li><a href="#" class="px-4 md:px-6 py-2 block font-medium text-light-blue hover:text-white" data-index="1">About Us</a></li>
+                <li><a href="#" class="px-4 md:px-6 py-2 block font-medium text-light-blue hover:text-white" data-index="2">Community</a></li>
+                <li><a href="#" class="px-4 md:px-6 py-2 block font-medium text-light-blue hover:text-white" data-index="3">Helpdesk</a></li>
+            </ul>
+        </div>
+
+        <div class="flex gap-3 mt-4 md:mt-0">
+            <a href="SignIn.html" class="px-4 md:px-6 py-2 rounded-full border border-blue bg-dark-blue text-white text-lg md:text-base">Sign in</a>
+            <a href="SignIn.html" class="px-4 md:px-6 py-2 rounded-full border border-blue text-dark-blue text-lg md:text-base">Sign up</a>
+        </div>
+    </nav>
+
+    <main class="px-10 md:px-14 py-15 text-center flex flex-col items-center">
+        <div class="flex items-center justify-center gap-6 mb-10">
+            <h2 class="text-4xl md:text-5xl font-bold leading-snug text-dark-blue max-w-3xl text-center">
+                "Semua permasalahan anak kos dapat di atasi"
+            </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch w-full max-w-10xl">
+            <div class="border border-light-blue rounded-3xl overflow-hidden h-80">
+                <img src="images/landingPageImage.jpg" alt="Finance" class="w-full h-full object-cover object-center">
+            </div>
+
+            <div class="border border-light-blue rounded-3xl px-10 py-8 flex items-center h-80">
+                <p class="text-dark-light-blue text-base leading-relaxed text-justify">
+                    <span class="font-semibold text-4xl">Kavi</span> adalah sebuah solusi inovatif yang dirancang untuk
+                    mengatasi tantangan pengelolaan keuangan yang sering dihadapi oleh mahasiswa. Berangkat dari
+                    kurangnya literasi finansial dan aplikasi yang ada terlalu rumit, Kavi hadir sebagai asisten
+                    keuangan pribadi yang tidak hanya memfasilitasi pencatatan, tetapi juga mendidik dan memotivasi
+                    pengguna melalui pendekatan yang gamified dan sosial.
+                </p>
+            </div>
+
+            <div class="border border-light-blue rounded-3xl overflow-hidden h-80">
+                <img src="images/SignInImage.jpeg" alt="Teamwork" class="w-full h-full object-cover object-center">
+            </div>
+        </div>
+    </main>
+
+    <div class="faq-bubble text-xl" id="faqBubble">FaQ</div>
+
+    <script src="js/LandingPage.js"></script>
+</body>
+
+</html>
