@@ -1,199 +1,130 @@
-    :root {
-      --dark-blue: #113F67;
-      --blue: #34699A;
-      --light-blue: #58A0C8;
-      --accent-blue: #357EFB;
-      --light-gray: #797979;
-    }
+.sidebar-nav a {
+    color: white;
+    transition: background-color 0.2s, color 0.2s;
+    border-radius: 8px; 
+    font-weight: 500;
+}
 
-    .card-border {
-      border: 2px solid var(--light-blue);
-      border-radius: 18px;
-    }
+.sidebar-nav a:hover:not(.active-menu) {
+    background-color: var(--blue);
+}
 
-    .rounded-pill {
-      border-radius: 9999px;
-    }
+.active-menu {
+    background-color: white !important;
+    color: var(--dark-blue) !important;
+    font-weight: 600;
+}
 
-    .sidebar {
-      background: var(--dark-blue);
-      color: #fff;
-      width: 250px;
-      min-width: 220px;
-    }
+.toggle-switch {
+    background-color: white;
+    border: 1px solid var(--light-blue);
+    border-radius: 9999px;
+    padding: 4px;
+    display: inline-flex;
+    position: relative;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
 
-    .success-card {
-      border: 2px solid var(--light-blue);
-      border-radius: 16px;
-      padding: 26px;
-      background: white;
-      width: 280px;
-      text-align: center;
-    }
+.toggle-switch button {
+    color: var(--dark-blue);
+    padding: 6px 24px;
+    border-radius: 9999px;
+    font-weight: 500;
+    z-index: 10;
+    transition: color 0.3s ease;
+}
 
-    .backdrop {
-      background: rgba(0, 0, 0, 0.35);
-    }
+.toggle-switch .glider {
+    position: absolute;
+    top: 4px;
+    left: 4px; 
+    height: calc(100% - 8px);
+    width: calc(50% - 4px); 
+    background-color: var(--dark-blue);
+    border-radius: 9999px;
+    transition: transform 0.3s ease-in-out;
+}
 
-    .chat-btn {
-      background: #fff;
-      color: var(--dark-blue);
-      border: 2px solid #fff;
-      border-radius: 9999px;
-      padding: 6px 14px;
-    }
+.category-item { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.category-name { background-color: var(--blue); color: white; padding: 0.75rem 1.5rem; border-radius: 9999px; font-weight: 500; flex-grow: 1; text-align: center; margin-right: 1rem; }
+.btn-delete-category { background-color: #EF4444; color: white; padding: 0.75rem 1.5rem; border-radius: 9999px; font-weight: 500; border: none; cursor: pointer; transition: background-color 0.2s; }
+.btn-delete-category:hover { background-color: #DC2626; }
+.btn-add-category { background-color: var(--dark-blue); color: white; padding: 0.75rem 1.5rem; border-radius: 9999px; font-weight: 500; border: none; cursor: pointer; transition: background-color 0.2s; width: 100%; margin-top: 1rem; }
+.btn-add-category:hover { background-color: var(--blue); }
 
-    .form-input {
-      border: 2px solid var(--light-blue);
-      border-radius: 9999px;
-      padding: .6rem .9rem;
-      outline: none;
-    }
+.bill-buddy-toggle { border: 1px solid var(--light-blue); border-radius: 9999px; padding: 4px; display: inline-flex; }
+.bill-buddy-toggle button { padding: 0.5rem 1.5rem; border-radius: 9999px; font-weight: 500; transition: all 0.3s ease; border: none; background-color: transparent; color: var(--dark-blue); }
+.bill-buddy-toggle button.active { background-color: var(--dark-blue); color: white; }
+.bill-input-total { width: 100%; border: 1px solid var(--light-blue); border-radius: 9999px; padding: 0.75rem 1.5rem; text-align: center; font-size: 1.125rem; color: var(--dark-blue); }
+.bill-input-total:focus { outline: none; border-color: var(--dark-blue); }
+.participant-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+.participant-item { display: flex; align-items: center; gap: 0.75rem; background-color: var(--blue); color: white; padding: 0.5rem 1rem; border-radius: 9999px; }
+.participant-item .icon { font-size: 1.5rem; }
+.participant-item .details { display: flex; flex-direction: column; }
+.participant-item .name { font-weight: 500; }
+.participant-item .amount { font-size: 0.875rem; }
+.participant-amount-input { background: transparent; border: none; width: 100px; color: white; font-size: 0.875rem; }
+.participant-amount-input:focus { outline: none; border-bottom: 1px solid white; }
+.btn-bill-save { background-color: var(--dark-blue); color: white; padding: 0.75rem 2rem; border-radius: 9999px; font-weight: 500; border: none; cursor: pointer; transition: background-color 0.2s; }
+.btn-bill-report { background-color: #D1D5DB; color: #4B5563; cursor: not-allowed; padding: 0.75rem 1.5rem; border-radius: 9999px; font-weight: 500; }
 
-    .form-textarea {
-      border: 2px solid var(--light-blue);
-      border-radius: 12px;
-      padding: .7rem;
-      min-height: 110px;
-      resize: vertical;
-    }
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+.profile-icon-wrapper {
+    font-size: 3rem;
+    color: var(--dark-blue);
+    background-color: #F3F4F6; 
+    border-radius: 9999px;
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.profile-info {
+    flex-grow: 1;
+}
+.profile-info h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--dark-blue);
+    margin-bottom: 0.5rem;
+}
+.progress-container {
+    background-color: #E5E7EB; 
+    border-radius: 9999px;
+    height: 12px;
+    width: 100%;
+    overflow: hidden;
+}
+.progress-bar {
+    background-color: #FDEE68; 
+    height: 100%;
+    border-radius: 9999px;
+    transition: width 0.8s ease-in-out; 
+}
+.savings-caption {
+    font-size: 0.875rem;
+    color: var(--light-gray);
+    margin-top: 0.5rem;
+}
+.btn-account-save {
+    background-color: var(--dark-blue);
+    color: white;
+    padding: 0.75rem 2rem;
+    border-radius: 9999px;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
 
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
+:root {
+    --dark-blue: #1D325F;
+    --blue: #4A6CA7; 
+    --yellow: #FFD700; 
+}
 
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-
-    .nav-pill {
-      background: #fff;
-      color: var(--dark-blue);
-      border-radius: 9999px;
-      padding: .6rem 1.1rem;
-      display: inline-block;
-    }
-
-    /* sidebar responsive */
-    @media (max-width:1024px) {
-      .sidebar {
-        position: fixed;
-        left: -100%;
-        top: 0;
-        height: 100vh;
-        z-index: 60;
-        transition: all .25s ease;
-      }
-
-      .sidebar.active {
-        left: 0;
-      }
-    }
-
-    /* popup success */
-    .popup-overlay {
-      position: fixed;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(0, 0, 0, .45);
-      z-index: 80;
-    }
-
-    .popup-overlay.hidden {
-      display: none !important;
-    }
-
-    .popup-card {
-      background: #fff;
-      padding: 1.5rem;
-      border-radius: 12px;
-      text-align: center;
-      border: 2px solid var(--light-blue);
-      max-width: 320px;
-      width: 90%;
-    }
-
-    /* sidebar nav appearance */
-    .sidebar-nav a {
-      color: white;
-      transition: background-color .18s, color .18s;
-      border-radius: 36px;
-      font-weight: 500;
-      display: block;
-    }
-
-    .sidebar-nav a:hover:not(.active-menu) {
-      background-color: var(--blue);
-    }
-
-    .active-menu {
-      background: #fff !important;
-      color: var(--dark-blue) !important;
-      font-weight: 600;
-    }
-
-    .financial-health-chart {
-      display: flex;
-      flex-direction: row;
-      justify-content: flex-start; 
-      align-items: center;
-      width: 100%;
-    }
-
-    #scorePie {
-      margin-left: 200px;
-      transition: margin-left 0.3s ease;
-    }
-
-    /* toggle switch small */
-    .toggle-switch {
-      background: #fff;
-      border: 1px solid var(--light-blue);
-      border-radius: 9999px;
-      padding: 4px;
-      display: inline-flex;
-      position: relative;
-    }
-
-    .toggle-switch .glider {
-      position: absolute;
-      top: 4px;
-      left: 4px;
-      height: calc(100% - 8px);
-      width: calc(50% - 4px);
-      background: var(--dark-blue);
-      border-radius: 9999px;
-      transition: transform .28s ease;
-      z-index: 1;
-      opacity: 0.9;
-    }
-
-    .toggle-switch button {
-      background: transparent;
-      border: none;
-      padding: 6px 20px;
-      z-index: 2;
-      cursor: pointer;
-      color: var(--dark-blue);
-      font-weight: 500;
-    }
-
-    /* helpers for smaller devices */
-    @media (max-width:640px) {
-      .chat-btn {
-        padding: 6px 10px;
-        font-size: 13px;
-      }
-
-      .financial-health-chart {
-        flex-direction: column;
-        align-items: center;
-      }
-
-      #scorePie {
-        margin-left: 0;
-      }
-    }

@@ -1,91 +1,185 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KAVI - Sign In</title>
+    <title>KAVI - Welcome</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet"/>
     <link rel="stylesheet" href="css/style.css">
-    <link rel="shortcut icon" href="images/logo" type="image/x-icon">       
-    <link rel="shortcut icon" href="images/logo.png" type="image/x-icon">           
 </head>
+<body class="bg-gray-100 font-sans">
+    
+    <div class="flex h-screen">
+        
+        <div class="w-full lg:w-1/2 flex items-center justify-center p-8 lg:p-12">
+            <div class="max-w-md w-full">
+                <h1 class="text-3xl font-bold text-[var(--dark-blue)] mb-2">KAVI</h1>
+                <h2 class="text-2xl font-semibold text-gray-700 mb-6">Welcome to Kavi!</h2>
+                
+                <div class="border-2 border-[#83b0df] rounded-full p-1">
+                    <div class="flex justify-center bg-gray-200 rounded-full">
+                        <button id="signinTab" class="w-1/2 p-2 text-center font-medium rounded-full">Sign in</button>
+                        <button id="signupTab" class="w-1/2 p-2 text-center font-medium rounded-full">Sign up</button>
+                    </div>
+                </div>
 
-<body class="min-h-screen flex flex-col md:flex-row">
-    <!-- Left Section -->
-    <div class="w-full md:w-1/2 flex flex-col justify-center px-20 md:px-40 py-20 bg-white order-1">
-        <h1 class="text-4xl font-bold text-[var(--dark-blue)]">KAVI</h1>
-        <p class="text-2xl font-semibold text-[var(--blue)] mt-2 mb-6">Welcome to Kavi!</p>
+                <div class="mt-6">
+                    <div id="nameInput" class="mb-4 hidden">
+                        <input type="text" placeholder="Enter your name" class="w-full p-3 border-2 border-[#83b0df] rounded-full">
+                    </div>
+                    
+                    <div id="emailInput" class="mb-4">
+                        <input type="email" placeholder="Enter your username" class="w-full p-3 border-2 border-[#83b0df] rounded-full">
+                    </div>
 
-        <div class="flex border-2 border-[var(--light-blue)] rounded-full mt-6 mb-6">
-            <button id="signinTab" class="flex-1 py-2 rounded-full bg-[var(--dark-blue)] text-white text-lg">Sign in</button>
-            <button id="signupTab" class="flex-1 py-2 rounded-full text-[var(--light-blue)] text-lg">Sign up</button>
-        </div>
+                    <div id="passwordInput" class="mb-4">
+                        <input type="password" placeholder="Enter your password" class="w-full p-3 border-2 border-[#83b0df] rounded-full">
+                    </div>
 
-        <!-- Form -->
-        <div id="formArea" class="space-y-4">
-            <input type="text" id="nameInput" placeholder="Enter your name"
-                class="w-full mt-2 px-4 py-2 border rounded-full border-[var(--light-blue)] hidden text-lg text-[var(--light-gray)] hover:border-[var(--dark-blue)] focus:outline-none">
-            <input type="email" id="emailInput" placeholder="Enter your email"
-                class="w-full mt-2 px-4 py-2 border rounded-full border-[var(--light-blue)] text-lg text-[var(--light-gray)] hover:border-[var(--dark-blue)] focus:outline-none">
-            <input type="password" id="passwordInput" placeholder="Enter your password"
-                class="w-full mt-2 px-4 py-2 border rounded-full border-[var(--light-blue)] text-lg text-[var(--light-gray)] hover:border-[var(--dark-blue)] focus:outline-none">
+                    <div id="signinExtras" class="flex justify-between items-center text-sm">
+                        <div class="flex items-center">
+                            <input type="checkbox" id="rememberMe" class="w-5 h-5 text-[#83b0df] bg-gray-100 border-gray-300 rounded-full focus:ring-[#83b0df] mr-2">
+                            <label for="rememberMe">Remember me</label>
+                        </div>
+                        <a href="#" id="forgotBtn" class="text-[#83b0df] hover:underline">Forgot Password?</a>
+                    </div>
 
-            <div id="signinExtras" class="mt-2 flex justify-between items-center text-sm text-[var(--light-gray)]">
-                <label class="flex items-center gap-2">
-                    <input type="checkbox" class="text-[var(--light-blue)]">Remember me
-                </label>
-                <button id="forgotBtn" class="text-[var(--accent-blue)] hover:underline">Forgot Password?</button>
+                    <button id="submitBtn" class="w-full mt-6 py-3 rounded-full bg-[var(--dark-blue)] text-white font-medium">Login</button>
+
+                    <p id="message" class="mt-4 text-sm text-center"></p>
+
+                    <div id="alreadyAccount" class="text-sm text-center mt-4 hidden">
+                        <span>Already have an account?</span>
+                        <a href="#" id="goLogin" class="text-[#83b0df] font-semibold hover:underline">Login</a>
+                    </div>
+                </div>
+
+                <div class="flex items-center my-6">
+                    <hr class="flex-grow"><span class="px-4 text-gray-500">OR</span><hr class="flex-grow">
+                </div>
+
+                <div class="flex gap-4">
+                    <button id="appleLogin" class="w-1/2 flex items-center justify-center gap-2 p-3 border-2 border-[#83b0df] rounded-full hover:bg-gray-50">
+                        <i class="ri-apple-fill text-xl"></i><span>Log in with Apple</span>
+                    </button>
+                    <button id="googleLogin" class="w-1/2 flex items-center justify-center gap-2 p-3 border-2 border-[#83b0df] rounded-full hover:bg-gray-50">
+                        <svg class="w-5 h-5 mr-2" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"></path><path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"></path><path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"></path><path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.574l6.19,5.238C39.712,35.419,44,29.891,44,24C44,22.659,43.862,21.35,43.611,20.083z"></path></svg>
+                        <span>Log in with Google</span>
+                    </button>
+                </div>
             </div>
-
-            <p id="alreadyAccount" class="hidden text-sm text-[var(--light-gray)] px-2 py-2"> Already have an account?
-                <button id="goLogin" class="text-[var(--light-blue)] hover:underline">Login</button>
-            </p>
-
-
-            <button id="submitBtn"
-                class="w-full mt-3 py-3 rounded-full bg-[var(--dark-blue)] text-white font-medium">Login</button>
         </div>
 
-        <p id="message" class="mt-4 text-sm text-red-500"></p>
-
-        <!-- Divider -->
-        <div class="flex items-center my-6">
-            <hr class="flex-grow border-[var(--light-gray)]">
-            <span class="px-2 text-[var(--light-gray)] text-xs">OR</span>
-            <hr class="flex-grow border-[var(--light-gray)]">
-        </div>
-
-        <!-- Login with apple -->
-        <div class="flex flex-col sm:flex-row gap-4">
-            <button id="appleLogin"
-                class="flex items-center justify-center flex-1 gap-2 border border-[var(--light-blue)] rounded-full text-[var(--light-gray)]">
-                <i class="ri-apple-fill text-black text-xl"></i> Log in with Apple
-            </button>
-
-            <button id="googleLogin"
-                class="flex items-center justify-center flex-1 gap-2 border border-[var(--light-blue)] py-3 rounded-full text-[var(--light-gray)]">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" class="w-5 h-5">
-                    <path fill="#4285F4"
-                        d="M24 9.5c3.54 0 6.71 1.22 9.21 3.61l6.85-6.85C35.69 2.35 30.21 0 24 0 14.64 0 6.6 5.64 2.69 13.82l7.98 6.19C12.19 13.36 17.64 9.5 24 9.5z" />
-                    <path fill="#34A853"
-                        d="M46.5 24.5c0-1.64-.15-3.21-.42-4.71H24v9.02h12.68c-.55 2.96-2.23 5.48-4.74 7.17l7.27 5.65C43.72 37.61 46.5 31.57 46.5 24.5z" />
-                    <path fill="#FBBC05"
-                        d="M10.67 28.01c-.5-1.47-.78-3.04-.78-4.66s.28-3.19.78-4.66l-7.98-6.19C1.31 15.85 0 19.74 0 23.35c0 3.61 1.31 7.5 2.69 10.85l7.98-6.19z" />
-                    <path fill="#EB4335"
-                        d="M24 47c6.21 0 11.44-2.05 15.25-5.56l-7.27-5.65c-2.02 1.36-4.61 2.17-7.98 2.17-6.36 0-11.81-3.86-14.33-9.21l-7.98 6.19C6.6 42.36 14.64 47 24 47z" />
-                </svg>
-                Log in with Google
-            </button>
-        </div>
+        <div class="hidden lg:flex w-1/2 bg-cover bg-center" style="background-image: url('images/SignInImage.jpeg');">
+            </div>
     </div>
 
-    <div class="w-full md:w-1/2 order-2">
-        <img src="images/SignInImage.jpeg" alt="Illustration" class="h-64 md:h-full w-full object-cover">
-    </div>
+    <script>
+        const signinTab = document.getElementById("signinTab");
+        const signupTab = document.getElementById("signupTab");
+        const forgotBtn = document.getElementById("forgotBtn");
+        const submitBtn = document.getElementById("submitBtn");
+        const nameInput = document.getElementById("nameInput");
+        const emailInput = document.getElementById("emailInput").querySelector('input');
+        const passwordInput = document.getElementById("passwordInput").querySelector('input');
+        const signinExtras = document.getElementById("signinExtras");
+        const message = document.getElementById("message");
+        const alreadyAccount = document.getElementById("alreadyAccount");
+        const goLogin = document.getElementById("goLogin");
 
-    <script src="js/SignIn.js"></script>
+        let currentPage = "signin";
+
+        function switchPage(page) {
+            currentPage = page;
+            message.textContent = "";
+
+            signinTab.classList.remove("bg-[var(--dark-blue)]", "text-white");
+            signupTab.classList.remove("bg-[var(--dark-blue)]", "text-white");
+            signinTab.classList.add("text-gray-700");
+            signupTab.classList.add("text-gray-700");
+
+
+            if (page == "signin") {
+                signinTab.classList.add("bg-[var(--dark-blue)]", "text-white");
+                signinTab.classList.remove("text-gray-700");
+                nameInput.classList.add("hidden");
+                signinExtras.classList.remove("hidden");
+                alreadyAccount.classList.add("hidden");
+                submitBtn.textContent = "Login";
+            } else if (page == "signup") {
+                signupTab.classList.add("bg-[var(--dark-blue)]", "text-white");
+                signupTab.classList.remove("text-gray-700");
+                nameInput.classList.remove("hidden");
+                signinExtras.classList.add("hidden");
+                alreadyAccount.classList.remove("hidden");
+                submitBtn.textContent = "Create Account";
+            } else if (page == "forgot") {
+                nameInput.classList.add("hidden");
+                signinExtras.classList.add("hidden");
+                alreadyAccount.classList.add("hidden");
+                passwordInput.parentElement.classList.add('hidden');
+                submitBtn.textContent = "Reset Password";
+            }
+
+            if (page !== 'forgot') {
+                passwordInput.parentElement.classList.remove('hidden');
+            }
+        }
+
+        switchPage('signin');
+
+        signinTab.addEventListener("click", () => switchPage("signin"));
+        signupTab.addEventListener("click", () => switchPage("signup"));
+        forgotBtn.addEventListener("click", (e) => { e.preventDefault(); switchPage("forgot"); });
+        goLogin.addEventListener("click", (e) => { e.preventDefault(); switchPage("signin"); });
+
+        submitBtn.addEventListener("click", () => {
+            const name = nameInput.querySelector('input').value;
+            const email = emailInput.value;
+            const password = passwordInput.value;
+
+            if (currentPage == "signup") {
+                if (!name || !email || !password) {
+                    message.textContent = "Please fill all fields!";
+                    message.className = "mt-4 text-sm text-center text-red-500";
+                    return;
+                }
+                const newUser = { name: name, username: email, password: password };
+                localStorage.setItem("user", JSON.stringify(newUser));
+                message.textContent = "Account created! Please sign in.";
+                message.className = "mt-4 text-sm text-center text-green-500";
+                setTimeout(() => switchPage("signin"), 1000);
+            } else if (currentPage == "signin") {
+                const stored = JSON.parse(localStorage.getItem("user"));
+                if (stored && stored.username === email && stored.password === password) {
+                    message.textContent = `Welcome back, ${stored.name || "User"}! Redirecting...`;
+                    message.className = "mt-4 text-sm text-center text-green-500";
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 1000);
+                } else {
+                    message.textContent = "Invalid username or password!";
+                    message.className = "mt-4 text-sm text-center text-red-500";
+                }
+            } else if (currentPage === "forgot") {
+                if (!email) {
+                    message.textContent = "Please enter your email to reset password.";
+                    message.className = "mt-4 text-sm text-center text-red-500";
+                    return;
+                }
+                message.textContent = "Password reset link sent to your email (simulation).";
+                message.className = "mt-4 text-sm text-center text-green-500";
+            }
+        });
+
+        document.getElementById("appleLogin").addEventListener("click", () => {
+            alert("Sign in with Apple (simulation)");
+        });
+
+        document.getElementById("googleLogin").addEventListener("click", () => {
+            alert("Sign in with Google (simulation)");
+        });
+    </script>
 </body>
-
 </html>

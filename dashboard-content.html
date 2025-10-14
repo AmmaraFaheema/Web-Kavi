@@ -1,0 +1,51 @@
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+    <div class="lg:col-span-2 flex flex-col gap-6">
+        <div>
+            <h3 class="font-bold text-xl text-[var(--dark-blue)] mb-2">Financial Health Score</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-2xl shadow-md border-2 border-[var(--light-blue)] flex flex-col justify-center text-center">
+                    <span id="financialScore" class="font-bold text-7xl text-[var(--blue)]">0%</span>
+                    <div class="w-full bg-[var(--blue)] rounded-full h-4 mt-4">
+                        <div id="financialScoreBar" class="bg-[var(--yellow)] h-4 rounded-full" style="width: 0%;"></div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-md flex items-center justify-center">
+                    <canvas id="dashboardPieChart"></canvas>
+                </div>
+            </div>
+        </div>
+        <div>
+            <h3 class="font-bold text-xl text-[var(--dark-blue)] mb-2">Ringkasan Bulanan</h3>
+            <div class="bg-white p-6 rounded-2xl shadow-md border-2 border-[var(--light-blue)]">
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="text-left">
+                        <p id="monthlyIncome" class="text-2xl font-bold text-[var(--blue)]">Rp 0,-</p>
+                        <p class="text-[var(--dark-blue)]">Pemasukan</p>
+                    </div>
+                    <div class="text-left">
+                        <p id="monthlyExpense" class="text-2xl font-bold text-[var(--blue)]">Rp 0,-</p>
+                        <p class="text-[var(--dark-blue)]">Pengeluaran</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button id="addTransactionBtn" class="w-full py-3 rounded-full bg-[var(--dark-blue)] text-white font-bold text-lg hover:bg-[var(--blue)]">
+            + Tambah Transaksi
+        </button>
+        <div>
+             <h3 class="font-bold text-xl text-[var(--dark-blue)] mb-2">Riwayat Transaksi</h3>
+            <div class="bg-white p-6 rounded-2xl shadow-md border-2 border-[var(--light-blue)]">
+                <div id="transactionList" class="space-y-4 max-h-48 overflow-y-auto"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="lg:col-span-1 flex flex-col">
+        <h3 class="font-bold text-xl text-[var(--dark-blue)] mb-2">Budgeting Article</h3>
+        <div class="bg-white p-6 rounded-2xl shadow-md border-2 border-[var(--light-blue)] flex-grow">
+            <div id="budgeting-articles-container" class="space-y-4">
+                </div>
+        </div>
+    </div>
+</div>

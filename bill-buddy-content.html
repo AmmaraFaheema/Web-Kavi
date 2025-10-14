@@ -1,0 +1,16 @@
+<div class="flex flex-col h-full gap-6">
+    <div class="flex justify-center border-2 border-[var(--blue)] rounded-full p-1 bg-white shadow-md max-w-lg mx-auto">
+        <button id="splitEvenBtn" class="w-1/2 py-2 rounded-full font-semibold">Dibagi secara rata</button>
+        <button id="splitManualBtn" class="w-1/2 py-2 rounded-full font-semibold">Dibagi secara manual</button>
+    </div>
+    <div class="bg-white p-8 rounded-2xl shadow-md border-2 border-[var(--blue)] flex-grow flex flex-col">
+        <div class="mb-8"><input type="number" id="billAmountInput" placeholder="Masukkan nominal" class="w-full text-center text-xl p-4 border-2 border-[var(--blue)] rounded-full focus:ring-0"></div>
+        <div id="participantsList" class="grid grid-cols-2 gap-x-8 gap-y-4 flex-grow overflow-y-auto"></div>
+    </div>
+    <div class="flex gap-4">
+        <button id="downloadReportBillBtn" class="px-4 py-2 rounded-full bg-gray-300 text-black font-semibold flex items-center justify-center gap-2 text-sm">
+            Unduh laporan <i class="ri-lock-fill"></i>
+        </button>
+        <button id="saveBillBtn" class="w-2/3 py-3 rounded-lg bg-[var(--dark-blue)] text-white font-bold text-lg hover:bg-[var(--blue)]">Simpan</button>
+    </div>
+</div>

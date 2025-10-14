@@ -45,7 +45,6 @@ function switchPage(page){
     }
 }
 
-// event listeners untuk tab
 signinTab.addEventListener("click", () => switchPage("signin"));
 signupTab.addEventListener("click", () => switchPage("signup"));
 forgotBtn.addEventListener("click", () => switchPage("forgot"));

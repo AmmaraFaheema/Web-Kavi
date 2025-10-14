@@ -1,190 +1,448 @@
-<!doctype html>
-<html lang="id">
+<!DOCTYPE html>
+<html lang="en">
 
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>KAVI — Dashboard</title>
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/dashboard.css">
-  <link rel="shortcut icon" href="images/logo.png" type="image/x-icon">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAVI - Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <style>
+        .sidebar-nav .active-link { background-color: white; color: var(--dark-blue); font-weight: 600; border-radius: 0.75rem; }
+        .sidebar-nav a { padding-left: 1.5rem; padding-right: 1.5rem; }
+    </style>
 </head>
 
-<body class="min-h-screen bg-white font-sans text-[14px]">
-
-  <div class="flex flex-col md:flex-row">
-
-    <!-- SIDEBAR -->
-    <aside class="sidebar flex flex-col justify-between h-screen p-6 md:static md:translate-x-0" aria-label="Sidebar">
-      <div>
-        <div class="flex items-center gap-3 mb-6">
-          <div class="text-3xl font-bold">KAVI</div>
-        </div>
-
-        <nav class="mt-6 space-y-3 sidebar-nav" aria-label="Main navigation">
-          <ul class="space-y-2">
-            <li><a href="#" id="menu-dashboard" class="active-menu px-4 py-3">Dashboard</a></li>
-            <li><a href="#" id="menu-spending" class="px-4 py-3">Spending Habit Tracker</a></li>
-            <li><a href="#" id="menu-smart" class="px-4 py-3">Smart Money</a></li>
-            <li><a href="#" id="menu-bill" class="px-4 py-3">Bill Buddy</a></li>
-            <li><a href="#" id="menu-accounts" class="px-4 py-3">Accounts</a></li>
-          </ul>
-        </nav>
-      </div>
-
-      <div class="flex items-center gap-3 mt-6">
-        <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center text-white">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-            <path
-              d="M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5zM3 20.5c0-3.038 3.134-5.5 7-5.5s7 2.462 7 5.5"
-              stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </div>
-        <div>
-          <div id="usernameDisplay" class="font-medium">Nama Pengguna</div>
-          <div class="text-[12px] opacity-80">Account</div>
-        </div>
-      </div>
-    </aside>
-
-    <!-- MAIN -->
-    <div class="flex-1 min-h-screen flex flex-col">
-      <header
-        class="flex items-center justify-between border-b border-[var(--light-blue)] px-4 md:px-8 py-3 bg-[var(--dark-blue)] shadow z-10">
-        <div class="flex items-center gap-4">
-          <button id="menuBtn" class="md:hidden text-white text-2xl" aria-label="Toggle menu">&#9776;</button>
-          <div id="header-title" class="text-lg font-semibold text-white">Dashboard</div>
-        </div>
-        <button class="chat-btn">Chatbot</button>
-      </header>
-
-      <main id="content-area" class="p-4 md:p-8 flex-grow overflow-y-auto">
-        <div class="grid grid-cols-12 gap-6">
-
-          <section class="col-span-9 space-y-6">
-            <div class="card-border rounded-2xl p-6 bg-white">
-              <div class="financial-health-chart">
-                <div class="flex flex-col items-center md:items-start space-y-3">
-                  <div class="text-lg font-semibold text-[var(--dark-blue)]">Financial Health Score</div>
-                  <div class="text-5xl font-bold text-[var(--dark-blue)]" id="scorePercent">0%</div>
-                  <div class="w-40 h-3 bg-gray-200 rounded-full overflow-hidden">
-                    <div id="scoreBar" class="h-3 bg-yellow-300" style="width:0%"></div>
-                  </div>
-                </div>
-                <div class="mt-4 md:mt-0">
-                  <canvas id="scorePie" width="140" height="140"></canvas>
-                </div>
-              </div>
+<body class="bg-gray-100">
+    <div class="flex h-screen">
+        <aside class="w-64 bg-[var(--dark-blue)] text-white flex flex-col">
+            <div class="h-24 flex items-center justify-center border-b-2 border-[var(--light-blue)]">
+                <h1 class="text-4xl font-bold">KAVI</h1>
             </div>
-
-            <!-- monthly summary section -->
-            <div class="card-border rounded-2xl p-6 bg-white">
-              <div class="grid grid-cols-12 items-center">
-                <div class="col-span-6">
-                  <div class="text-lg font-semibold text-[var(--dark-blue)]">Ringkasan Bulanan</div>
-                  <div class="mt-4 flex gap-6">
-                    <div>
-                      <div class="text-xl font-semibold" id="incomeDisplay">Rp -</div>
-                      <div class="text-sm text-[var(--light-gray)]">Pemasukan</div>
+            <nav class="sidebar-nav flex-grow p-4">
+                <ul class="space-y-2">
+                    <li><a href="#" id="menu-dashboard" class="flex items-center gap-3 py-3 active-link">Dashboard</a></li>
+                    <li><a href="#" id="menu-spending" class="flex items-center gap-3 py-3">Spending Habit Tracker</a></li>
+                    <li><a href="#" id="menu-smart" class="flex items-center gap-3 py-3">Smart Money</a></li>
+                    <li><a href="#" id="menu-bill" class="flex items-center gap-3 py-3">Bill Buddy</a></li>
+                    <li><a href="#" id="menu-accounts" class="flex items-center gap-3 py-3">Accounts</a></li>
+                    <li><a href="#" id="logoutButton" class="flex items-center gap-3 py-3 text-red-400 hover:bg-red-500 hover:text-white rounded-lg mt-4">Logout</a></li>
+                </ul>
+            </nav>
+            <div class="mt-auto p-4 border-t-2 border-[var(--light-blue)]">
+                <div class="flex items-center gap-3 p-2 rounded-lg">
+                    <div class="w-10 h-10 rounded-full bg-gray-600 flex items-center justify-center text-xl text-white overflow-hidden">
+                        <img id="userProfilePic" src="" alt="User Profile" class="w-full h-full object-cover hidden">
+                        <i id="userProfileIcon" class="ri-user-line"></i>
                     </div>
-                    <div>
-                      <div class="text-xl font-semibold" id="expenseDisplay">Rp -</div>
-                      <div class="text-sm text-[var(--light-gray)]">Pengeluaran</div>
-                    </div>
-                  </div>
+                    <span id="sidebarUserName">User</span>
                 </div>
-                <div class="col-span-6 text-right">
-                  <button id="addTxBtn" class="w-full rounded-pill bg-[var(--dark-blue)] text-white px-6 py-2">+ Tambah
-                    Transaksi</button>
-                </div>
-              </div>
             </div>
+        </aside>
 
-            <!-- history / riwayat -->
-            <div class="card-border rounded-2xl p-6 bg-white">
-              <div class="flex items-center justify-between mb-4">
-                <div class="text-lg font-semibold text-[var(--dark-blue)]">Riwayat Transaksi</div>
-                <div class="text-sm text-[var(--light-gray)]" id="historyCount">0 transaksi</div>
-              </div>
-              <div id="historyList" class="space-y-3 max-h-64 overflow-auto no-scrollbar pr-2">
-                <div class="text-[var(--light-gray)]">Belum ada transaksi.</div>
-              </div>
-            </div>
-
-          </section>
-
-          <aside class="col-span-3 space-y-6">
-            <div class="card-border rounded-2xl p-4 h-full">
-              <div class="text-lg font-semibold text-[var(--dark-blue)]">Budgeting Article</div>
-              <div class="mt-4 h-40 sm:h-56 md:h-64 lg:h-full rounded-xl bg-[var(--dark-blue)]/90"></div>
-            </div>
-          </aside>
+        <div class="flex-grow flex flex-col">
+            <header class="h-24 flex justify-between items-center p-6 bg-[var(--dark-blue)] shadow-md z-10 border-b-2 border-[var(--light-blue)]">
+                <h2 id="header-title" class="text-2xl font-semibold text-white">Dashboard</h2>
+                <button class="px-6 py-2 rounded-full bg-white text-[var(--dark-blue)] text-base font-semibold">Chatbot</button>
+            </header>
+            <main id="content-area" class="flex-grow p-6 overflow-y-auto"></main>
         </div>
-      </main>
     </div>
-  </div>
 
-  <!-- Transaction Modal -->
-  <div id="txModal" class="fixed inset-0 hidden items-center justify-center backdrop-blur-sm backdrop z-50">
-    <div class="bg-white rounded-2xl shadow-xl w-11/12 max-w-md p-6 mx-auto">
-      <div class="flex items-center justify-between">
-        <h3 class="text-xl font-semibold text-[var(--dark-blue)]">Tambah Transaksi</h3>
-        <button id="txClose" class="text-[var(--light-gray)] text-lg" aria-label="Close">&times;</button>
-      </div>
-
-      <div class="mt-4 space-y-3">
-        <div>
-          <label class="block text-sm text-[var(--light-gray)] mb-1">Nominal</label>
-          <input id="txNominal" type="number" class="form-input w-full"
-            placeholder="Masukkan nominal (contoh: 150000)" />
+    <div id="modal-overlay" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+        
+        <div id="transaction-modal" class="bg-white p-8 rounded-2xl shadow-lg w-full max-w-md hidden border-2 border-[var(--light-blue)]">
+            <div class="flex justify-between items-center mb-6"><h3 class="text-2xl font-bold text-[var(--dark-blue)]">Tambah Transaksi</h3><button id="save-transaction-btn" class="px-8 py-2 rounded-full bg-[var(--dark-blue)] text-white font-semibold">Simpan</button></div>
+            <form id="transaction-form" class="space-y-4"><div><label for="tx-nominal" class="block text-sm font-medium text-gray-700 mb-1">Nominal</label><input type="number" id="tx-nominal" placeholder="Contoh: 50000" class="w-full p-3 border-2 border-[var(--light-blue)] rounded-lg"></div><div><label for="tx-kategori" class="block text-sm font-medium text-gray-700 mb-1">Kategori</label><div class="relative"><select id="tx-kategori" class="w-full p-3 border-2 border-[var(--light-blue)] rounded-lg bg-white appearance-none pr-10">
+                <option value="keluar-Makanan">Pengeluaran - Makanan</option><option value="keluar-transportasi">Pengeluaran - Transportasi</option>
+                <option value="keluar-hiburan">Pengeluaran - Hiburan</option><option value="masuk-gaji">Pemasukan - Gaji</option>
+                <option value="masuk-lainnya">Pemasukan - Lainnya</option></select><i class="ri-arrow-down-s-line absolute top-1/2 right-3 -translate-y-1/2 text-2xl text-gray-400 pointer-events-none"></i></div></div><div><label for="tx-tanggal" class="block text-sm font-medium text-gray-700 mb-1">Tanggal</label><input type="date" id="tx-tanggal" class="w-full p-3 border-2 border-[var(--light-blue)] rounded-lg"></div><div><label for="tx-catatan" class="block text-sm font-medium text-gray-700 mb-1">Catatan</label><textarea id="tx-catatan" rows="3" placeholder="Makan siang di warteg" class="w-full p-3 border-2 border-[var(--light-blue)] rounded-lg"></textarea></div></form>
         </div>
 
-        <div>
-          <label class="block text-sm text-[var(--light-gray)] mb-1">Kategori</label>
-          <select id="txCategory" class="form-input w-full">
-            <option value="income">Pemasukan</option>
-            <option value="food">Makanan</option>
-            <option value="transport">Transport</option>
-            <option value="education">Pendidikan</option>
-            <option value="other">Lainnya</option>
-          </select>
+        <div id="success-modal" class="bg-white p-10 rounded-2xl shadow-lg w-full max-w-sm text-center hidden border-2 border-[var(--light-blue)]">
+            <img src="images/PopUpBerhasil.jpeg" alt="Success" class="w-24 h-24 mx-auto mb-4 object-cover">
+            <h3 class="text-2xl font-bold text-[var(--dark-blue)]">Transaksi berhasil ditambahkan</h3>
+            <button id="close-success-modal-btn" class="mt-6 w-full px-8 py-3 rounded-full bg-[var(--dark-blue)] text-white font-semibold">Kembali</button>
         </div>
 
-        <div>
-          <label class="block text-sm text-[var(--light-gray)] mb-1">Tanggal</label>
-          <input id="txDate" type="date" class="form-input w-full" />
+        <div id="premium-modal" class="bg-white p-10 rounded-2xl shadow-lg w-full max-w-sm text-center hidden border-2 border-[var(--light-blue)]">
+            <img src="images/PopUpGagal.jpeg" alt="Premium Required" class="w-32 h-32 mx-auto mb-4 object-cover">
+            <h3 class="text-2xl font-bold text-[var(--dark-blue)] mt-4">Yah, akun kamu harus premium</h3>
+            <button id="close-premium-modal-btn" class="mt-6 w-full px-8 py-3 rounded-full bg-[var(--dark-blue)] text-white font-semibold">Kembali</button>
         </div>
-
-        <div>
-          <label class="block text-sm text-[var(--light-gray)] mb-1">Catatan</label>
-          <textarea id="txNote" class="form-textarea w-full" placeholder="Catatan..."></textarea>
+        
+        <div id="generic-success-modal" class="bg-white p-10 rounded-2xl shadow-lg w-full max-w-sm text-center hidden border-2 border-[var(--light-blue)]">
+            <img id="success-emoji-img" src="images/PopUpBerhasil.jpeg" alt="Success" class="w-24 h-24 mx-auto mb-4 object-cover">
+            <h3 id="success-message" class="text-2xl font-bold text-[var(--dark-blue)]">Aksi berhasil</h3>
+            <button id="close-generic-success-modal-btn" class="mt-6 w-full px-8 py-3 rounded-full bg-[var(--dark-blue)] text-white font-semibold">Kembali</button>
         </div>
-
-        <div class="flex justify-end mt-4 gap-3">
-          <button id="txSave" class="bg-[var(--dark-blue)] text-white px-4 py-2 rounded-pill">Simpan</button>
-        </div>
-      </div>
     </div>
-  </div>
 
-  <!-- Success Popup for Transaction -->
-  <!-- Popup Success -->
-  <div id="popup-success" class="fixed inset-0 bg-black/50 flex items-center justify-center hidden z-50">
-    <div class="bg-white rounded-2xl shadow-xl p-8 text-center w-80 border border-gray-200">
-      <img src="images/Success.png" alt="Success Icon" class="w-24 h-24 mx-auto mb-4" />
-      <h2 class="text-lg font-semibold text-gray-700 mb-6">Transaksi berhasil ditambahkan</h2>
-      <button id="btn-kembali" class="bg-[#002855] text-white px-6 py-2 rounded-full font-medium hover:bg-[#003366] transition">
-        Kembali
-      </button>
-    </div>
-  </div>
+    <script>
+    let dashboardPieChart = null;
+    let spendingPieChart = null;
+    let spendingBarChart = null;
 
-  <script src="js/dashboard.js"></script>
 
+    document.addEventListener('DOMContentLoaded', () => {
+    const user = JSON.parse(localStorage.getItem('user')); if (!user) { window.location.href = 'SignIn.html'; return; }
+    document.getElementById('sidebarUserName').textContent = user.name; document.getElementById('logoutButton').addEventListener('click', (e) => { e.preventDefault(); localStorage.removeItem('user'); alert('Anda berhasil logout.'); window.location.href = 'SignIn.html'; });
+    const modalOverlay = document.getElementById('modal-overlay');
+    const transactionModal = document.getElementById('transaction-modal');
+    const successModal = document.getElementById('success-modal');
+    const premiumModal = document.getElementById('premium-modal');
+    const genericSuccessModal = document.getElementById('generic-success-modal');
+    const saveTransactionBtn = document.getElementById('save-transaction-btn');
+    const closeSuccessModalBtn = document.getElementById('close-success-modal-btn');
+    const closePremiumModalBtn = document.getElementById('close-premium-modal-btn');
+    const closeGenericSuccessModalBtn = document.getElementById('close-generic-success-modal-btn');
+    const transactionForm = document.getElementById('transaction-form');
+
+        let dashboardData = {
+            pemasukan: 23467899,
+            pengeluaran: 1565342,
+            transaksi: [
+                { id: 1, tanggal: '2025-09-29', jumlah: 90654, tipe: 'keluar', kategori: 'makanan' },
+                { id: 2, tanggal: '2025-09-28', jumlah: 50000, tipe: 'keluar', kategori: 'transportasi' },
+                { id: 3, tanggal: '2025-09-27', jumlah: 120000, tipe: 'keluar', kategori: 'hiburan' },
+            ],
+            pengeluaranPerKategori: {
+                'Makanan': { amount: 469603, color: '#ffd97a' },
+                'Kopi & Nongkrong': { amount: 626137, color: '#113F67' },
+                'Transportasi': { amount: 313068, color: '#34699A' },
+                'Hiburan': { amount: 156534, color: '#58A0C8' }
+            }
+        };
+
+        const contentArea = document.getElementById('content-area');
+        const headerTitle = document.getElementById('header-title');
+        const navLinks = document.querySelectorAll('.sidebar-nav a');
+
+        function showSuccessModal(message) {
+            document.getElementById('success-message').textContent = message;
+            modalOverlay.classList.remove('hidden');
+            genericSuccessModal.classList.remove('hidden');
+        }
+        
+        function closeModal() {
+            modalOverlay.classList.add('hidden');
+            transactionModal.classList.add('hidden');
+            successModal.classList.add('hidden');
+            premiumModal.classList.add('hidden');
+            genericSuccessModal.classList.add('hidden');
+        }
+        
+        function updateFinancialScore() {
+            const monthlyIncome = dashboardData.pemasukan || 0;
+            const monthlyExpense = dashboardData.pengeluaran || 0;
+
+            const score = monthlyIncome > 0 ? (monthlyExpense / monthlyIncome) : 0;
+            
+            const scoreElement = document.getElementById('financialScore');
+            if (scoreElement) {
+                scoreElement.textContent = `${(score * 100).toFixed(0)}%`;
+            }
+            
+            const scoreBar = document.getElementById('financialScoreBar');
+            if(scoreBar) {
+                scoreBar.style.width = `${Math.min(score * 100, 100)}%`;
+            }
+        }
+        
+        function initDashboard() {
+            if (dashboardPieChart) {
+                dashboardPieChart.destroy();
+            }
+
+            const pieCtx = document.getElementById('dashboardPieChart')?.getContext('2d');
+            if (!pieCtx) {
+                console.error("Dashboard pie chart canvas not found.");
+                return;
+            }
+
+            const monthlyIncome = dashboardData.pemasukan || 0;
+            const monthlyExpense = dashboardData.pengeluaran || 0;
+            const categories = Object.keys(dashboardData.pengeluaranPerKategori);
+            const values = Object.values(dashboardData.pengeluaranPerKategori).map(v => v.amount);
+            const colors = Object.values(dashboardData.pengeluaranPerKategori).map(v => v.color);
+
+            updateFinancialScore(); 
+
+            document.getElementById('monthlyIncome').textContent = `Rp ${dashboardData.pemasukan.toLocaleString('id-ID')},-`;
+            document.getElementById('monthlyExpense').textContent = `Rp ${dashboardData.pengeluaran.toLocaleString('id-ID')},-`;
+            
+            renderTransactions();
+
+            const articles = [{ title: 'Cara Membuat Anggaran Bulanan yang Realistis', snippet: 'Anggaran adalah fondasi keuangan sehat...', imageUrl: 'https://images.unsplash.com/photo-1579621970795-87f54f5900a5?w=400&q=80', link: '#' }];
+            const article = articles[0], articleContainer = document.getElementById('budgeting-articles-container');
+            if (articleContainer) { articleContainer.innerHTML = `<div class="w-full bg-cover bg-center bg-no-repeat bg-[var(--dark-blue)] h-40 rounded-lg mb-4" style="background-image: url('${article.imageUrl}')"></div> <h4 class="font-semibold text-lg text-[var(--dark-blue)]">${article.title}</h4>`; }
+            
+            dashboardPieChart = new Chart(pieCtx, {
+                type: 'pie',
+                data: {
+                    labels: categories,
+                    datasets: [{
+                        data: values,
+                        backgroundColor: colors,
+                        borderWidth: 0
+                    }]
+                },
+                options: { responsive: true, plugins: { legend: { display: false } } }
+            });
+            
+            document.getElementById('addTransactionBtn').addEventListener('click', () => {
+                document.getElementById('tx-tanggal').value = new Date().toISOString().split('T')[0];
+                modalOverlay.classList.remove('hidden'); 
+                transactionModal.classList.remove('hidden') 
+            });
+        }
+
+        function renderTransactions() {
+            const transactionList = document.getElementById('transactionList');
+            if (!transactionList) return;
+            transactionList.innerHTML = '';
+            dashboardData.transaksi.slice(0, 5).forEach(tx => { 
+                const item = document.createElement('div');
+                item.className = 'flex justify-between items-center text-[var(--blue)] py-1';
+                const formattedDate = new Date(tx.tanggal).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+                item.innerHTML = `<p>${tx.kategori} - ${formattedDate}</p> <span class="font-semibold">${tx.tipe === 'masuk' ? '+' : '-'} Rp ${tx.jumlah.toLocaleString('id-ID')},-</span>`;
+                transactionList.appendChild(item);
+            });
+        }
+        
+        function updateCharts() {
+            if (dashboardPieChart) {
+                dashboardPieChart.data.labels = Object.keys(dashboardData.pengeluaranPerKategori);
+                const categoryData = Object.values(dashboardData.pengeluaranPerKategori);
+                dashboardPieChart.data.datasets[0].data = categoryData.map(v => v.amount);
+                dashboardPieChart.data.datasets[0].backgroundColor = categoryData.map(v => v.color);
+                dashboardPieChart.update();
+            }
+
+            if (spendingPieChart) {
+                spendingPieChart.data.labels = Object.keys(dashboardData.pengeluaranPerKategori);
+                const categoryData = Object.values(dashboardData.pengeluaranPerKategori);
+                spendingPieChart.data.datasets[0].data = categoryData.map(v => v.amount);
+                spendingPieChart.data.datasets[0].backgroundColor = categoryData.map(v => v.color);
+                spendingPieChart.update();
+            }
+
+            if (spendingBarChart) {
+                const newData = spendingBarChart.data.datasets[0].data.map(d => d + (Math.random() * 5000 - 2500));
+                spendingBarChart.data.datasets[0].data = newData;
+                spendingBarChart.update();
+            }
+        }   
+
+        saveTransactionBtn.addEventListener('click', () => {
+            const nominal = parseFloat(document.getElementById('tx-nominal').value);
+            const kategoriValue = document.getElementById('tx-kategori').value;
+            const tanggal = document.getElementById('tx-tanggal').value;
+
+            if (isNaN(nominal) || nominal <= 0 || !tanggal) {
+                alert('Nominal dan Tanggal wajib diisi dengan benar!');
+                return;
+            }
+
+            const [tipe, kategori] = kategoriValue.split('-');
+            const newTransaction = { id: Date.now(), tanggal, jumlah: nominal, tipe, kategori };
+
+            dashboardData.transaksi.unshift(newTransaction); 
+
+            if (tipe === 'masuk') {
+                dashboardData.pemasukan += nominal;
+            } else {
+                dashboardData.pengeluaran += nominal;
+
+                if (!dashboardData.pengeluaranPerKategori[kategori]) {
+                    dashboardData.pengeluaranPerKategori[kategori] = { amount: 0, color: `#${Math.floor(Math.random()*16777215).toString(16)}` };
+                }
+                dashboardData.pengeluaranPerKategori[kategori].amount += nominal;
+            }
+
+            transactionForm.reset();
+            transactionModal.classList.add('hidden');
+            successModal.classList.remove('hidden');
+            
+            renderTransactions(); 
+            updateCharts();
+            updateFinancialScore(); 
+            if(document.getElementById('monthlyIncome')) {
+                document.getElementById('monthlyIncome').textContent = `Rp ${dashboardData.pemasukan.toLocaleString('id-ID')},-`;
+            }
+            if(document.getElementById('monthlyExpense')) {
+                document.getElementById('monthlyExpense').textContent = `Rp ${dashboardData.pengeluaran.toLocaleString('id-ID')},-`;
+            }
+
+
+        });
+    
+        function initSpendingTrackerCharts() {
+            if (spendingPieChart) spendingPieChart.destroy();
+            if (spendingBarChart) spendingBarChart.destroy();
+
+            const pieCtx = document.getElementById('spendingPieChart')?.getContext('2d');
+            const barCtx = document.getElementById('spendingBarChart')?.getContext('2d');
+            if (!pieCtx || !barCtx) return;
+
+            const spendingData = dashboardData.pengeluaranPerKategori;
+            const categories = Object.keys(spendingData);
+            const amounts = Object.values(spendingData).map(d => d.amount);
+            const colors = Object.values(spendingData).map(d => d.color);
+
+            spendingPieChart = new Chart(pieCtx, {
+                type: 'pie',
+                data: {
+                    labels: categories,
+                    datasets: [{ data: amounts, backgroundColor: colors, borderWidth: 0 }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+            });
+
+            const weeklyLabels = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
+            const weeklyData = [50000, 45000, 85000, 75000, 70000, 90000, 85000];
+            const monthlyLabels = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+            const monthlyData = [250000, 220000, 350000, 320000, 400000, 380000, 420000, 410000, 390000, 430000, 440000, 450000];
+
+            spendingBarChart = new Chart(barCtx, {
+                type: 'bar',
+                data: {
+                    labels: weeklyLabels,
+                    datasets: [{ data: weeklyData, backgroundColor: '#34699A', borderRadius: 5 }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false } }, y: { beginAtZero: true } } }
+            });
+            
+            const legendContainer = document.getElementById('category-legend');
+            legendContainer.innerHTML = '';
+            for (const [category, data] of Object.entries(spendingData)) {
+                legendContainer.innerHTML += `<div class="flex items-center"><span class="w-4 h-4 rounded-full mr-3" style="background-color: ${data.color};"></span><span class="font-medium text-gray-700">${category}</span></div>`
+            }
+            
+            const totalSpending = Object.values(spendingData).reduce((sum, d) => sum + d.amount, 0);
+            const maxCategory = Object.entries(spendingData).reduce((a, b) => a[1].amount > b[1].amount ? a : b);
+            const percentage = totalSpending > 0 ? (maxCategory[1].amount / totalSpending * 100).toFixed(0) : 0;
+            const insightBar = document.getElementById('spending-insight-bar');
+            insightBar.textContent = `Anda menghabiskan ${percentage}% dari uang jajan untuk ${maxCategory[0]}.`;
+            insightBar.style.backgroundColor = '#34699A';
+
+            const monthlyBtn = document.getElementById('monthlyViewBtn'), weeklyBtn = document.getElementById('weeklyViewBtn');
+            weeklyBtn.addEventListener('click', () => { weeklyBtn.classList.add('bg-[var(--dark-blue)]', 'text-white'); monthlyBtn.classList.remove('bg-[var(--dark-blue)]', 'text-white'); spendingBarChart.data.labels = weeklyLabels; spendingBarChart.data.datasets[0].data = weeklyData; spendingBarChart.update(); });
+            monthlyBtn.addEventListener('click', () => { monthlyBtn.classList.add('bg-[var(--dark-blue)]', 'text-white'); weeklyBtn.classList.remove('bg-[var(--dark-blue)]', 'text-white'); spendingBarChart.data.labels = monthlyLabels; spendingBarChart.data.datasets[0].data = monthlyData; spendingBarChart.update(); });
+            
+            document.getElementById('downloadReportSpendingBtn').addEventListener('click', () => { modalOverlay.classList.remove('hidden'); premiumModal.classList.remove('hidden'); });
+        }
+    
+        function initSmartMoney() { const addCategoryBtn = document.getElementById('add-category-btn'), categoryListEl = document.getElementById('category-list'); let categories = []; function loadCategories() { const storedCategories = localStorage.getItem('smartMoneyCategories'); if (storedCategories) { categories = JSON.parse(storedCategories); } else { categories = ['Transportasi', 'Makanan dan minuman', 'Kos Bulanan', 'Hiling time', 'Self reward', 'Kebutuhan bulanan', 'Skincare']; saveCategories(); } } function saveCategories() { localStorage.setItem('smartMoneyCategories', JSON.stringify(categories)); } function renderCategories() { categoryListEl.innerHTML = ''; if (categories.length === 0) { categoryListEl.innerHTML = '<p class="text-gray-500 text-center">Belum ada kategori.</p>'; return; } categories.forEach(categoryName => { const categoryItem = document.createElement('div'); categoryItem.className = 'category-item flex justify-between items-center'; categoryItem.innerHTML = `\n <span class="flex-grow text-center py-3 px-6 bg-[var(--blue)] text-white text-lg rounded-full">${categoryName}</span>\n <button data-name="${categoryName}" class="delete-category-btn ml-4 px-8 py-3 bg-red-500 text-white rounded-full font-bold hover:bg-red-600">Hapus</button>\n `; categoryListEl.appendChild(categoryItem); }); } categoryListEl.addEventListener('click', (event) => { if (event.target.classList.contains("delete-category-btn")) { if (confirm("Apakah Anda yakin ingin menghapus kategori ini?")) { const categoryNameToDelete = event.target.dataset.name; categories = categories.filter(cat => cat !== categoryNameToDelete); saveCategories(); renderCategories(); showSuccessModal('Kategori berhasil dihapus'); } } }); addCategoryBtn.addEventListener('click', () => { const newCategoryName = prompt("Masukkan nama kategori baru:"); if (newCategoryName && newCategoryName.trim() !== "") { categories.push(newCategoryName.trim()); saveCategories(); renderCategories(); showSuccessModal('Kategori berhasil ditambahkan'); } }); loadCategories(); renderCategories(); }
+        function initBillBuddy() {
+            const billInput = document.getElementById("billAmountInput");
+            const participantsList = document.getElementById("participantsList");
+            const splitEvenBtn = document.getElementById("splitEvenBtn");
+            const splitManualBtn = document.getElementById("splitManualBtn");
+            const saveBillBtn = document.getElementById("saveBillBtn");
+            const participants = ["Sasa 1", "Sasa 2", "Sasa 3", "Sasa 4", "Sasa 5", "Sasa 6"];
+
+            let mode = "even";
+
+            function renderParticipants(amountPerPerson = 0) {
+                participantsList.innerHTML = "";
+
+                participants.forEach(name => {
+                    const participantDiv = document.createElement("div");
+                    participantDiv.className = "flex items-center gap-3";
+                    participantDiv.innerHTML = `
+                        <i class="ri-user-line text-2xl text-gray-400 p-2 border-2 border-gray-300 rounded-full"></i>
+                        <div class="flex-grow text-center py-3 px-4 bg-[var(--blue)] text-white font-semibold rounded-full">
+                            <p>${name.split(' ')[0]}</p>
+                            <p>Rp. ${amountPerPerson.toLocaleString("id-ID")}</p>
+                        </div>
+                    `;
+                    participantsList.appendChild(participantDiv);
+                });
+            }
+
+            function updateSplit() {
+                const totalAmount = parseFloat(billInput.value) || 0;
+
+                if (mode === "even") {
+                    const amountPerPerson = totalAmount > 0 ? totalAmount / participants.length : 0;
+                    renderParticipants(amountPerPerson);
+                } else {
+                    renderParticipants(0);
+                }
+            }
+
+            billInput.addEventListener("input", updateSplit);
+
+            splitEvenBtn.addEventListener("click", () => {
+                mode = "even";
+                splitEvenBtn.classList.add("bg-[var(--dark-blue)]", "text-white");
+                splitManualBtn.classList.remove("bg-[var(--dark-blue)]", "text-white");
+                updateSplit();
+            });
+
+            splitManualBtn.addEventListener("click", () => {
+                mode = "manual";
+                splitManualBtn.classList.add("bg-[var(--dark-blue)]", "text-white");
+                splitEvenBtn.classList.remove("bg-[var(--dark-blue)]", "text-white");
+                alert("Mode pembagian manual akan dikembangkan!");
+                updateSplit();
+            });
+
+            saveBillBtn.addEventListener("click", () => {
+                if (!billInput.value || parseFloat(billInput.value) === 0) {
+                    alert("Silakan masukkan nominal tagihan terlebih dahulu.");
+                    return;
+                }
+                showSuccessModal("Bill berhasil disimpan!");
+            });
+
+            document.getElementById('downloadReportBillBtn').addEventListener('click', () => { modalOverlay.classList.remove('hidden'); premiumModal.classList.remove('hidden'); });
+
+            splitEvenBtn.classList.add("bg-[var(--dark-blue)]", "text-white");
+            renderParticipants();
+        }
+
+        function initAccounts() { const accountUserNameHeader = document.getElementById('accountUserNameHeader'), bioNameInput = document.getElementById('bioName'), bioEmailInput = document.getElementById('bioEmail'), saveProfileBtn = document.getElementById('saveProfileBtn'); accountUserNameHeader.textContent = user.name; bioNameInput.value = user.name; bioEmailInput.value = user.email; saveProfileBtn.addEventListener('click', () => { const newName = bioNameInput.value, newEmail = bioEmailInput.value; if (!newName || !newEmail) { alert('Nama dan Email tidak boleh kosong!'); return } user.name = newName; user.email = newEmail; localStorage.setItem('user', JSON.stringify(user)); document.getElementById('sidebarUserName').textContent = newName; accountUserNameHeader.textContent = newName; showSuccessModal('Profil berhasil diperbarui!'); }); }
+        
+        modalOverlay.addEventListener('click', (event) => { if (event.target === modalOverlay) { closeModal() } });
+        closeSuccessModalBtn.addEventListener('click', closeModal);
+        closePremiumModalBtn.addEventListener('click', closeModal);
+        closeGenericSuccessModalBtn.addEventListener('click', closeModal);
+
+        async function loadContent(page) {
+                navLinks.forEach(link => link.classList.remove('active-link'));
+                let contentFile = '', title = '', initFunction = null;
+                contentArea.innerHTML = '<div class="text-center p-10">Memuat...</div>';
+                if (page === 'dashboard') { title = 'Dashboard'; contentFile = 'dashboard-content.html'; initFunction = initDashboard; document.getElementById('menu-dashboard').classList.add('active-link') }
+                else if (page === 'spending') { title = 'Spending Habit Tracker'; contentFile = 'spending-tracker-content.html'; initFunction = initSpendingTrackerCharts; document.getElementById('menu-spending').classList.add('active-link') }
+                else if (page === 'smart') { title = 'Smart Money'; contentFile = 'smart-money-content.html'; initFunction = initSmartMoney; document.getElementById('menu-smart').classList.add('active-link') }
+                else if (page === 'bill') { title = 'Bill Buddy'; contentFile = 'bill-buddy-content.html'; initFunction = initBillBuddy; document.getElementById('menu-bill').classList.add('active-link') }
+                else if (page === 'accounts') { title = 'Accounts'; contentFile = 'accounts-content.html'; initFunction = initAccounts; document.getElementById('menu-accounts').classList.add('active-link') }
+                try {
+                    const response = await fetch(contentFile);
+                    if (!response.ok) throw new Error('File tidak ditemukan!');
+                    const contentHTML = await response.text();
+                    contentArea.innerHTML = contentHTML;
+                    if (initFunction) initFunction()
+                } catch (error) {
+                    contentArea.innerHTML = `<div class="bg-red-100 text-red-700 p-4 rounded-lg">${error.message}. Buat file <b>${contentFile}</b>.</div>`
+                }
+                headerTitle.textContent = title;
+            }
+
+        document.getElementById('menu-dashboard').addEventListener('click', (e) => { e.preventDefault(); loadContent('dashboard') });
+        document.getElementById('menu-spending').addEventListener('click', (e) => { e.preventDefault(); loadContent('spending') });
+        document.getElementById('menu-smart').addEventListener('click', (e) => { e.preventDefault(); loadContent('smart') });
+        document.getElementById('menu-bill').addEventListener('click', (e) => { e.preventDefault(); loadContent('bill') });
+        document.getElementById('menu-accounts').addEventListener('click', (e) => { e.preventDefault(); loadContent('accounts') });
+
+        loadContent('dashboard');
+});
+    </script>
 </body>
 
 </html>
